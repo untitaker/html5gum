@@ -339,6 +339,28 @@
         ["Character","</t",7,10],
         ["EndTag","title",10,18]
       ]
+    },
+    {
+      "description": "naive state switching: noframes content is raw text",
+      "input": "<noframes><b>x</b></noframes>",
+      "naively_switch_states": true,
+      "expected_tokens": [
+        ["StartTag","noframes",{},false,0,10],
+        ["Character","<b>x</b>",10,18],
+        ["EndTag","noframes",18,29]
+      ]
+    },
+    {
+      "description": "naive state switching: noframe content is markup",
+      "input": "<noframe><b>x</b></noframe>",
+      "naively_switch_states": true,
+      "expected_tokens": [
+        ["StartTag","noframe",{},false,0,9],
+        ["StartTag","b",{},false,9,12],
+        ["Character","x",12,13],
+        ["EndTag","b",13,17],
+        ["EndTag","noframe",17,27]
+      ]
     }
   ]
 }
