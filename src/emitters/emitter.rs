@@ -344,7 +344,7 @@ pub fn naive_next_state(tag_name: &[u8]) -> Option<State> {
         b"textarea" | b"title" => Some(State::RcData),
         b"plaintext" => Some(State::PlainText),
         b"script" => Some(State::ScriptData),
-        b"style" | b"iframe" | b"xmp" | b"noembed" | b"noframe" | b"noscript" => {
+        b"style" | b"iframe" | b"xmp" | b"noembed" | b"noframes" | b"noscript" => {
             Some(State::RawText)
         }
         _ => None,
