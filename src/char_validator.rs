@@ -27,8 +27,17 @@ impl CharValidator {
             return;
         }
 
-        for &x in next_bytes {
+        // The emitter's position is at the start of `next_bytes`, but errors have to be reported
+        // at the position of the byte that caused them, like `validate_byte` does when it is
+        // called for every byte on its own.
+        for (i, &x) in next_bytes.iter().enumerate() {
+            if i > 0 {
+                emitter.move_position(1);
+            }
             self.validate_byte(emitter, x);
+        }
+        if next_bytes.len() > 1 {
+            emitter.move_position(1 - next_bytes.len() as isize);
         }
     }
 

@@ -64,7 +64,7 @@
       "input": "&a\uffffb",
       "naively_switch_states": false,
       "expected_tokens": [
-        ["Error","NoncharacterInInputStream",3,3],
+        ["Error","NoncharacterInInputStream",4,4],
         ["Character","&a\uffffb",0,6]
       ]
     },
@@ -163,7 +163,7 @@
       "naively_switch_states": false,
       "expected_tokens": [
         ["Error","MissingSemicolonAfterCharacterReference",5,5],
-        ["Error","ControlCharacterInInputStream",5,5],
+        ["Error","ControlCharacterInInputStream",6,6],
         ["Character","\u00acin\u0001",0,7]
       ]
     },
@@ -258,7 +258,7 @@
       "naively_switch_states": false,
       "expected_tokens": [
         ["Error","DuplicateAttribute",5,6],
-        ["Error","NoncharacterInInputStream",11,11],
+        ["Error","NoncharacterInInputStream",12,12],
         ["StartTag","a",{"b":["",3,4]},false,0,15]
       ]
     },

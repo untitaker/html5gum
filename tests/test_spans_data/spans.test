@@ -361,6 +361,33 @@
         ["EndTag","b",13,17],
         ["EndTag","noframe",17,27]
       ]
+    },
+    {
+      "description": "control character in the middle of a text chunk",
+      "input": "abc\u0001d",
+      "naively_switch_states": false,
+      "expected_tokens": [
+        ["Error","ControlCharacterInInputStream",3,3],
+        ["Character","abc\u0001d",0,5]
+      ]
+    },
+    {
+      "description": "noncharacter in the middle of a text chunk",
+      "input": "abc\ufdd0d",
+      "naively_switch_states": false,
+      "expected_tokens": [
+        ["Error","NoncharacterInInputStream",5,5],
+        ["Character","abc\ufdd0d",0,7]
+      ]
+    },
+    {
+      "description": "control character in the middle of an attribute value",
+      "input": "<p a=\"xy\u007fz\">",
+      "naively_switch_states": false,
+      "expected_tokens": [
+        ["Error","ControlCharacterInInputStream",8,8],
+        ["StartTag","p",{"a":["xy\u007fz",3,11]},false,0,12]
+      ]
     }
   ]
 }
